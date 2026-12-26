@@ -110,6 +110,7 @@ function getCookie(request: Request, name: string): string | null {
 }
 
 function isSameOriginPost(request: Request, requestUrl: URL): boolean {
+  if (request.headers.get('Sec-Fetch-Site') === 'same-origin') return true;
   const origin = request.headers.get('Origin');
   if (!origin) {
     const fetchSite = request.headers.get('Sec-Fetch-Site');

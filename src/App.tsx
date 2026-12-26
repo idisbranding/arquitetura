@@ -21,7 +21,7 @@ import {
   type ModalSelection,
   type NodeId,
 } from './data/graph';
-import type { ThemeMode } from './utils/exportGraph';
+import type { EdgeFilter, ThemeMode } from './utils/exportGraph';
 
 interface ViewTransform {
   x: number;
@@ -32,6 +32,12 @@ interface ViewTransform {
 const MIN_SCALE = 0.22;
 const MAX_SCALE = 3.2;
 
+const NAV_FILTERS: { id: EdgeFilter; label: string }[] = [
+  { id: 'all', label: 'Visão Geral' },
+  { id: 'inter', label: 'Entre Unidades' },
+  { id: 'external', label: 'Externo' },
+];
+
 export default function App() {
   const viewportRef = useRef<HTMLDivElement>(null);
   const isDraggingRef = useRef(false);
@@ -41,6 +47,7 @@ export default function App() {
   const dragMovedRef = useRef(false);
 
   const [theme, setTheme] = useState<ThemeMode>('dark');
+  const [filter, setFilter] = useState<EdgeFilter>('all');
   const [showGrid, setShowGrid] = useState(true);
   const [selection, setSelection] = useState<ModalSelection | null>(null);
   const [hoveredNodeId, setHoveredNodeId] = useState<NodeId | null>(null);
@@ -246,33 +253,57 @@ export default function App() {
         }`}
         aria-hidden={modalOpen || undefined}
       >
-        {/* Clean single-mode Top Bar */}
-        <header className="h-16 shrink-0 px-6 lg:px-8 flex items-center justify-between gap-6 border-b border-[var(--band-border)] bg-[var(--canvas)]/92 backdrop-blur-md z-40">
-          {/* Brand Logo Image */}
+        {/* Strict 3-zone Top Bar Contract */}
+        <header className="h-16 shrink-0 px-6 lg:px-8 flex items-center justify-between gap-8 border-b border-[var(--band-border)] bg-[var(--canvas)]/92 backdrop-blur-md z-40">
+          {/* Zone 1: Single-line Brand Wordmark */}
           <a
             href="#top"
             onClick={(e) => {
               e.preventDefault();
+              setFilter('all');
               setSelection(null);
               fitToViewport();
             }}
-            aria-label="Arminius — Arquitetura Institucional"
-            className="flex items-center shrink-0 hover:opacity-85 transition-opacity"
+            className="font-[family-name:var(--font-display)] text-[20px] font-bold tracking-[0.1em] uppercase text-[var(--ink)] whitespace-nowrap shrink-0"
           >
-            <img
-              src="/assets/aistudio/Arminius_8c0ca242.png"
-              alt="Arminius"
-              className={`h-[26px] sm:h-[30px] w-auto object-contain select-none ${
-                theme === 'dark' ? 'mix-blend-screen' : 'invert mix-blend-multiply'
-              }`}
-            />
+            Arminius
           </a>
 
-          {/* Primary Export Action */}
+          {/* Zone 2: Clean single-line view filter links */}
+          <nav
+            aria-label="Camadas de ligação"
+            className="hidden sm:flex items-center gap-7 text-[13px] font-medium"
+          >
+            {NAV_FILTERS.map((item) => {
+              const active = filter === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setFilter(item.id)}
+                  className={`relative py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    active
+                      ? 'text-[var(--ink)]'
+                      : 'text-[var(--ink-subtle)] hover:text-[var(--ink-muted)]'
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 right-0 -bottom-[21px] h-[1.5px] bg-[var(--accent)]"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: Single primary action */}
           <ExportMenu
             theme={theme}
             includeGrid={showGrid}
-            filter="all"
+            filter={filter}
             onNotify={showNotice}
           />
         </header>
@@ -307,7 +338,7 @@ export default function App() {
           >
             <GraphSvg
               theme={theme}
-              filter="all"
+              filter={filter}
               showGrid={showGrid}
               selectedNodeId={selectedNodeId}
               selectedDeptId={selectedDeptId}
@@ -318,6 +349,30 @@ export default function App() {
               onHoverNode={setHoveredNodeId}
               onHoverEdge={setHoveredEdgeId}
             />
+          </div>
+
+          {/* Mobile layer switcher */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="sm:hidden fixed top-[74px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 p-1 bg-[var(--surface)]/92 backdrop-blur-md border border-[var(--node-border)] rounded-[3px]"
+          >
+            {NAV_FILTERS.map((item) => {
+              const active = filter === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setFilter(item.id)}
+                  className={`px-2.5 py-1.5 text-[11.5px] font-medium whitespace-nowrap shrink-0 cursor-pointer rounded-[2px] transition-colors ${
+                    active
+                      ? 'bg-[var(--ink)] text-[var(--canvas)]'
+                      : 'text-[var(--ink-subtle)]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </div>
 
           {/* Minimal floating viewport toolbar */}
