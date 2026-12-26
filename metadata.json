@@ -1,0 +1,6 @@
+{
+  "name": "Arminius Institutional Architecture",
+  "description": "Minimalist 4K interactive node graph visualizing the Arminius institutional hierarchy, cross-unit dependencies, and external ecosystem.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
