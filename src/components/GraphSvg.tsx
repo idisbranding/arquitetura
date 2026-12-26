@@ -13,7 +13,7 @@ import {
   type GraphNode,
   type NodeId,
 } from '../data/graph';
-import { NODE_ICONS, NODE_ICON_SCALE, WARRIOR_BG_URL } from '../data/icons';
+import { FULL_BLEED_ICONS, NODE_ICONS, NODE_ICON_SCALE } from '../data/icons';
 import {
   MEDALLION_RING_STOPS,
   getConnectedEdgeIds,
@@ -99,7 +99,10 @@ export const GraphSvg: React.FC<GraphSvgProps> = ({
   const renderMedallion = (node: GraphNode, cx: number, cy: number, r: number) => {
     const iconSrc = NODE_ICONS[node.id];
     if (!iconSrc) return null;
-    const imgSize = r * (NODE_ICON_SCALE[node.id] ?? 1.66);
+    const isFullBleed = FULL_BLEED_ICONS.has(node.id);
+    const imgSize = isFullBleed
+      ? (r - 2.5) * 2
+      : r * (NODE_ICON_SCALE[node.id] ?? 1.66);
     const clipId = `live-med-clip-${node.id}`;
     return (
       <g filter="url(#live-medallion-shadow)" className="pointer-events-none">
@@ -114,22 +117,22 @@ export const GraphSvg: React.FC<GraphSvgProps> = ({
           stroke={`url(#live-med-ring-${node.level})`}
           strokeWidth="2.6"
         />
-        <circle
-          cx={cx}
-          cy={cy}
-          r={r - 3.6}
-          fill="#000000"
-          stroke="rgba(255,255,255,0.22)"
-          strokeWidth="0.7"
-        />
         <image
           href={iconSrc}
           x={cx - imgSize / 2}
           y={cy - imgSize / 2}
           width={imgSize}
           height={imgSize}
-          preserveAspectRatio="xMidYMid meet"
+          preserveAspectRatio={isFullBleed ? 'xMidYMid slice' : 'xMidYMid meet'}
           clipPath={`url(#${clipId})`}
+        />
+        <circle
+          cx={cx}
+          cy={cy}
+          r={r - 3.6}
+          fill="none"
+          stroke="rgba(255,255,255,0.22)"
+          strokeWidth="0.7"
         />
       </g>
     );
@@ -303,24 +306,6 @@ export const GraphSvg: React.FC<GraphSvgProps> = ({
         <rect width={CANVAS_W} height={CANVAS_H} fill="url(#live-dot-grid)" />
       )}
 
-      {/* Towering ASCII Warrior Backdrop on the right flank */}
-      <g clipPath="url(#live-canvas-clip)" className="pointer-events-none">
-        <image
-          href={WARRIOR_BG_URL}
-          x={1537}
-          y={176}
-          width={3190}
-          height={1794}
-          preserveAspectRatio="xMidYMax meet"
-          opacity={theme === 'dark' ? 0.58 : 0.15}
-          style={
-            theme === 'light'
-              ? { mixBlendMode: 'multiply', filter: 'invert(1)' }
-              : { mixBlendMode: 'screen' }
-          }
-        />
-      </g>
-
       {/* Subtle architectural drafting corners */}
       <g
         stroke={p.bandBorder}
@@ -345,7 +330,7 @@ export const GraphSvg: React.FC<GraphSvgProps> = ({
         }}
       >
         <rect
-          x="46"
+          x="358"
           y="1552"
           width="344"
           height="250"
@@ -355,7 +340,7 @@ export const GraphSvg: React.FC<GraphSvgProps> = ({
           strokeWidth="1.25"
         />
         <text
-          x="218"
+          x="530"
           y="1586"
           textAnchor="middle"
           fontFamily="var(--font-mono)"
@@ -371,7 +356,7 @@ export const GraphSvg: React.FC<GraphSvgProps> = ({
           return (
             <g key={tier.id}>
               <rect
-                x="64"
+                x="376"
                 y={ty}
                 width="308"
                 height="42"
@@ -381,7 +366,7 @@ export const GraphSvg: React.FC<GraphSvgProps> = ({
                 strokeWidth="1.2"
               />
               <text
-                x="218"
+                x="530"
                 y={ty + 27.5}
                 textAnchor="middle"
                 fontFamily="var(--font-sans)"
@@ -397,8 +382,8 @@ export const GraphSvg: React.FC<GraphSvgProps> = ({
         })}
       </g>
 
-      {/* Main architecture diagram shifted cleanly to make room for bottom-left membership panel */}
-      <g transform="translate(260, 72)">
+      {/* Main architecture diagram centered symmetrically with bottom-left membership panel */}
+      <g transform="translate(572, 72)">
       {/* Architectural framing bands (Levels 1–4) */}
       <g className="pointer-events-none">
         {GRAPH_BANDS.map((b) => (

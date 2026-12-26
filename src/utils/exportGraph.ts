@@ -13,7 +13,7 @@ import {
   type GraphNode,
   type NodeId,
 } from '../data/graph';
-import { NODE_ICONS, NODE_ICON_SCALE, WARRIOR_BG_URL } from '../data/icons';
+import { FULL_BLEED_ICONS, NODE_ICONS, NODE_ICON_SCALE } from '../data/icons';
 
 export type ThemeMode = 'dark' | 'light';
 export type EdgeFilter = 'all' | EdgeKind;
@@ -93,19 +93,15 @@ async function toDataUrl(url: string): Promise<string> {
 }
 
 async function resolveEmbeddedAssets(): Promise<{
-  warrior: string;
   icons: Partial<Record<NodeId, string>>;
 }> {
   const entries = Object.entries(NODE_ICONS) as [NodeId, string][];
-  const [warrior, ...resolvedIcons] = await Promise.all([
-    toDataUrl(WARRIOR_BG_URL),
-    ...entries.map(([, src]) => toDataUrl(src)),
-  ]);
+  const resolvedIcons = await Promise.all(entries.map(([, src]) => toDataUrl(src)));
   const icons: Partial<Record<NodeId, string>> = {};
   entries.forEach(([id], idx) => {
     icons[id] = resolvedIcons[idx];
   });
-  return { warrior, icons };
+  return { icons };
 }
 
 function escapeXml(str: string): string {
@@ -167,7 +163,10 @@ function renderMedallionString(
   iconHref: string | undefined
 ): string {
   if (!iconHref) return '';
-  const imgSize = r * (NODE_ICON_SCALE[node.id] ?? 1.66);
+  const isFullBleed = FULL_BLEED_ICONS.has(node.id);
+  const imgSize = isFullBleed
+    ? (r - 2.5) * 2
+    : r * (NODE_ICON_SCALE[node.id] ?? 1.66);
   const clipId = `med-clip-${node.id}`;
   return `
     <g filter="url(#medallion-shadow)">
@@ -175,8 +174,8 @@ function renderMedallionString(
         <circle cx="${cx}" cy="${cy}" r="${r - 3}" />
       </clipPath>
       <circle cx="${cx}" cy="${cy}" r="${r}" fill="#000000" stroke="url(#med-ring-${node.level})" stroke-width="2.6" />
-      <circle cx="${cx}" cy="${cy}" r="${r - 3.6}" fill="#000000" stroke="rgba(255,255,255,0.22)" stroke-width="0.7" />
-      <image href="${escapeXml(iconHref)}" x="${(cx - imgSize / 2).toFixed(1)}" y="${(cy - imgSize / 2).toFixed(1)}" width="${imgSize.toFixed(1)}" height="${imgSize.toFixed(1)}" preserveAspectRatio="xMidYMid meet" clip-path="url(#${clipId})" />
+      <image href="${escapeXml(iconHref)}" x="${(cx - imgSize / 2).toFixed(1)}" y="${(cy - imgSize / 2).toFixed(1)}" width="${imgSize.toFixed(1)}" height="${imgSize.toFixed(1)}" preserveAspectRatio="${isFullBleed ? 'xMidYMid slice' : 'xMidYMid meet'}" clip-path="url(#${clipId})" />
+      <circle cx="${cx}" cy="${cy}" r="${r - 3.6}" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.7" />
     </g>
   `;
 }
@@ -315,10 +314,9 @@ export function buildStandaloneSvg(
   filter: EdgeFilter,
   outputWidth = CANVAS_W,
   outputHeight = CANVAS_H,
-  embeddedAssets?: { warrior: string; icons: Partial<Record<NodeId, string>> }
+  embeddedAssets?: { icons: Partial<Record<NodeId, string>> }
 ): string {
   const p = getExportPalette(theme);
-  const warriorHref = embeddedAssets?.warrior ?? WARRIOR_BG_URL;
   const iconsMap = embeddedAssets?.icons ?? NODE_ICONS;
   const edges = filter === 'all' ? GRAPH_EDGES : GRAPH_EDGES.filter((e) => e.kind === filter);
   const orderedEdges = [
@@ -365,15 +363,15 @@ export function buildStandaloneSvg(
   const tierRowsSvg = MEMBERSHIP_TIERS.map((tier, idx) => {
     const ty = 1600 + idx * 49;
     return `
-      <rect x="64" y="${ty}" width="308" height="42" rx="2.5" fill="url(#tier-grad-${tier.id})" stroke="${tier.border}" stroke-width="1.2" />
-      <text x="218" y="${ty + 27.5}" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="0.15em" fill="${tier.text}">${escapeXml(tier.label)}</text>
+      <rect x="376" y="${ty}" width="308" height="42" rx="2.5" fill="url(#tier-grad-${tier.id})" stroke="${tier.border}" stroke-width="1.2" />
+      <text x="530" y="${ty + 27.5}" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="0.15em" fill="${tier.text}">${escapeXml(tier.label)}</text>
     `;
   }).join('');
 
   const membershipPanelSvg = `
     <g>
-      <rect x="46" y="1552" width="344" height="250" rx="4" fill="${theme === 'dark' ? 'rgba(12, 13, 16, 0.92)' : 'rgba(234, 231, 224, 0.95)'}" stroke="${p.bandBorder}" stroke-width="1.25" />
-      <text x="218" y="1586" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16.5" font-weight="600" letter-spacing="0.14em" fill="${p.inkMuted}">NÍVEL DE MEMBRO</text>
+      <rect x="358" y="1552" width="344" height="250" rx="4" fill="${theme === 'dark' ? 'rgba(12, 13, 16, 0.92)' : 'rgba(234, 231, 224, 0.95)'}" stroke="${p.bandBorder}" stroke-width="1.25" />
+      <text x="530" y="1586" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16.5" font-weight="600" letter-spacing="0.14em" fill="${p.inkMuted}">NÍVEL DE MEMBRO</text>
       ${tierRowsSvg}
     </g>
   `;
@@ -396,11 +394,6 @@ export function buildStandaloneSvg(
   const labelsSvg = orderedEdges.map((e) => renderEdgeLabelString(e, p)).join('');
   const edgesSvg = `${halosSvg}\n${strokesSvg}\n${labelsSvg}`;
   const nodesSvg = GRAPH_NODES.map((n) => renderNodeSvgString(n, theme, iconsMap)).join('');
-
-  const warriorStyle =
-    theme === 'light'
-      ? 'style="mix-blend-mode: multiply; filter: invert(1);"'
-      : 'style="mix-blend-mode: screen;"';
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${outputWidth}" height="${outputHeight}" viewBox="0 0 ${CANVAS_W} ${CANVAS_H}">
@@ -431,11 +424,6 @@ export function buildStandaloneSvg(
   <rect width="${CANVAS_W}" height="${CANVAS_H}" fill="${p.canvas}" />
   ${gridRect}
 
-  <!-- Towering ASCII Warrior Backdrop -->
-  <g clip-path="url(#canvas-clip)">
-    <image href="${escapeXml(warriorHref)}" x="1537" y="176" width="3190" height="1794" preserveAspectRatio="xMidYMax meet" opacity="${theme === 'dark' ? '0.58' : '0.15'}" ${warriorStyle} />
-  </g>
-
   <!-- Subtle architectural plate corners -->
   <g stroke="${p.bandBorder}" stroke-width="1" fill="none">
     <path d="M 40 58 L 40 40 L 58 40" />
@@ -451,8 +439,8 @@ export function buildStandaloneSvg(
   <!-- Enlarged membership tiers key (bottom-left aligned with Level 4) -->
   ${membershipPanelSvg}
 
-  <!-- Main diagram shifted to clear bottom-left membership panel -->
-  <g transform="translate(260, 72)">
+  <!-- Main diagram centered symmetrically with bottom-left membership panel -->
+  <g transform="translate(572, 72)">
   <!-- Level framing bands -->
   ${bandFramesSvg}
 

@@ -7,7 +7,7 @@ import {
   type ModalSelection,
   type NodeId,
 } from '../data/graph';
-import { NODE_ICONS } from '../data/icons';
+import { FULL_BLEED_ICONS, NODE_ICONS } from '../data/icons';
 import { MEDALLION_RING_STOPS, type ThemeMode } from '../utils/exportGraph';
 
 interface DetailModalProps {
@@ -102,12 +102,18 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                   }}
                   className="w-[62px] h-[62px] sm:w-[70px] sm:h-[70px] rounded-full p-[2.5px] shrink-0 shadow-[0_8px_24px_rgba(0,0,0,0.65)] mt-0.5"
                 >
-                  <div className="w-full h-full rounded-full bg-black border border-white/20 flex items-center justify-center overflow-hidden p-1.5">
+                  <div
+                    className={`w-full h-full rounded-full bg-black border border-white/20 flex items-center justify-center overflow-hidden ${
+                      FULL_BLEED_ICONS.has(node.id) ? 'p-0' : 'p-1.5'
+                    }`}
+                  >
                     <img
                       src={iconSrc}
                       alt={node.shortTitle}
-                      className={`w-full h-full object-contain select-none ${
-                        node.id === 'SOC' ? 'scale-[1.7]' : ''
+                      className={`w-full h-full select-none ${
+                        FULL_BLEED_ICONS.has(node.id)
+                          ? 'object-cover'
+                          : 'object-contain'
                       }`}
                     />
                   </div>

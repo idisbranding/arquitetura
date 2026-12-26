@@ -257,23 +257,23 @@ export const MERMAID_SOURCE = `flowchart TB
 
     subgraph L1["NÍVEL 1 — FUNDAMENTAL E ESTRATÉGICO"]
         direction LR
-        SOC["ARMINIUS SOCIETY<br/>Doutrina e Filosofia<br/>Estudos Civilizacionais e Ideológicos"]
-        GUARD["ARMINIUS GUARD<br/>Segurança Pessoal e Estratégica<br/>Segurança Digital e da Informação"]
+        SOC["ARMINIUS SOCIETY<br/>Doutrina e Filosofia<br/>Estudos Civilizacionais e Ideológicos<br/>Filiação e Formação"]
+        GUARD["ARMINIUS GUARD<br/>Segurança e Defesa Pessoal<br/>Segurança Digital e da Informação"]
     end
 
     subgraph L2["NÍVEL 2 — DESENVOLVIMENTO INSTITUCIONAL"]
         direction LR
-        CAP["ARMINIUS CAPITAL<br/>Tesouraria e Finanças<br/>Capital e Recursos"]
+        CAP["ARMINIUS FUND<br/>Tesouraria e Finanças<br/>Capital e Recursos"]
         LAB["ARMINIUS LAB<br/>Direito Natural e Jurisprudência<br/>Pesquisa Política e Estratégia de Estado<br/>Contencioso Estratégico e Contrapoder Institucional"]
-        TECH["ARMINIUS TECHNOLOGIES<br/>Indústria e Empreendedorismo<br/>Defesa e Soberania Militar<br/>Conflito Informacional"]
+        TECH["ARMINIUS NETWORK<br/>Inovação Industrial<br/>Inovação Militar<br/>Inovação Informacional"]
     end
 
     subgraph L3["NÍVEL 3 — COMUNIDADE E INTERFACE PÚBLICA"]
-        NET["ARMINIUS NETWORK<br/>Filiação e Formação<br/>Cultura e Ação Social<br/>Comunicação e Publicações"]
+        NET["ARMINIUS EDITORIAL<br/>Cultura e Ação Social<br/>Comunicação e Publicações"]
     end
 
     subgraph L4["NÍVEL 4 — ECOSSISTEMA EXTERNO"]
-        EXT["Políticos Associados • Empresas • Subsidiárias<br/>Sociedade Civil • Instituições Afiliadas"]
+        EXT["Políticos Associados • Instituições Afiliadas • Sociedade Civil<br/>Comunicadores Associados • Empresas Parceiras"]
     end
 
     CAP -. "Investimento" .-> EXT
@@ -286,10 +286,11 @@ export const MERMAID_SOURCE = `flowchart TB
     TECH -. "Aplicações tecnológicas" .-> LAB
     TECH -. "Infraestrutura tecnológica" .-> NET
     SOC -. "Pesquisa doutrinária" .-> LAB
-    SOC -. "Organização hierárquica e direcionamento criativo" .-> NET
+    SOC -. "Direcionamento intelectual e cultural" .-> NET
+    CAP -. "Financiamento" .-> SOC
     CAP -. "Financiamento" .-> GUARD
     CAP -. "Financiamento" .-> LAB
-    CAP -. "Financiamento" .-> TECH
+    CAP -. "Suporte financeiro" .-> TECH
     CAP -. "Financiamento" .-> NET`;
 
 export const GRAPH_BANDS: GraphBand[] = [
@@ -373,6 +374,7 @@ export const GRAPH_NODES: GraphNode[] = [
     subtitleLines: [
       'Doutrina e Filosofia',
       'Estudos Civilizacionais e Ideológicos',
+      'Filiação e Formação',
     ],
     departments: [
       {
@@ -383,7 +385,7 @@ export const GRAPH_NODES: GraphNode[] = [
           'Desenvolvimento da doutrina original, dos princípios fundamentais, da filosofia institucional e das concepções sobre natureza humana, agência, virtude, autoridade e ordem social.',
         responsibilities: [
           'Formulação e sistematização da doutrina original e dos princípios fundadores.',
-          'Elaboração de tratados filosóficos sobre natureza humana, agência e virtude.',
+          'Organização de debates, eventos e colaboração com intelectuais estrangeiros.',
           'Definição conceitual de autoridade, legitimidade e ordem social.',
           'Preservação da coerência doutrinária entre as unidades da Arminius.',
         ],
@@ -391,7 +393,7 @@ export const GRAPH_NODES: GraphNode[] = [
       {
         id: 'soc-2',
         name: 'Estudos Civilizacionais e Ideológicos',
-        lines: ['Estudos Civilizacionais e Ideológicos'],
+        lines: ['Estudos Civilizacionais', 'e Ideológicos'],
         description:
           'Pesquisa comparativa sobre civilizações, tradições históricas, religiões, movimentos filosóficos, ideologias e processos de continuidade cultural.',
         responsibilities: [
@@ -401,12 +403,26 @@ export const GRAPH_NODES: GraphNode[] = [
           'Produção de subsídios analíticos e doutrinários para o Arminius Lab.',
         ],
       },
+      {
+        id: 'soc-3',
+        name: 'Filiação e Formação',
+        lines: ['Filiação e Formação'],
+        description:
+          'Integração, acolhimento e desenvolvimento contínuo de membros por meio de programas formativos, grupos de estudo e trilhas de capacitação institucional.',
+        responsibilities: [
+          'Gestão de processos de ingresso, integração e acompanhamento de membros.',
+          'Estruturação de cursos, seminários e programas de formação contínua.',
+          'Organização de grupos de estudo e capacitação de lideranças.',
+          'Fortalecimento da coesão e dos padrões éticos da comunidade.',
+        ],
+      },
     ],
     summary:
-      'Desenvolve, sistematiza e preserva os fundamentos filosóficos, doutrinários e civilizacionais da Arminius.',
+      'Desenvolve, sistematiza e preserva os fundamentos filosóficos, doutrinários e civilizacionais da Arminius, além de conduzir a filiação e a formação contínua de seus membros.',
     mandates: [
       'Formulação e preservação dos fundamentos filosóficos e doutrinários.',
       'Pesquisa comparativa sobre civilizações, história e ideologias.',
+      'Gestão da filiação, formação contínua e capacitação de membros e lideranças.',
       'Apoio conceitual e doutrinário às demais unidades institucionais.',
       'Cooperação acadêmica e parcerias seletivas de pesquisa.',
     ],
@@ -415,7 +431,7 @@ export const GRAPH_NODES: GraphNode[] = [
     w: 960,
     h: 164,
     emphasis: 'primary',
-    allowedTiers: ['lider'],
+    allowedTiers: ['lider', 'agente'],
   },
   {
     id: 'GUARD',
@@ -426,21 +442,22 @@ export const GRAPH_NODES: GraphNode[] = [
     title: 'ARMINIUS GUARD',
     shortTitle: 'Arminius Guard',
     subtitleLines: [
-      'Segurança Pessoal e Estratégica',
+      'Segurança e Defesa Pessoal',
       'Segurança Digital e da Informação',
     ],
     departments: [
       {
         id: 'guard-1',
-        name: 'Segurança Pessoal e Estratégica',
-        lines: ['Segurança Pessoal e Estratégica'],
+        name: 'Segurança e Defesa Pessoal',
+        lines: ['Segurança e Defesa Pessoal'],
         description:
-          'Planejamento de proteção de pessoas, instalações e eventos; avaliação de riscos; preparação para emergências e continuidade institucional.',
+          'Divisão focada em segurança pessoal e patrimonial, na formação de uma comunidade de operadores táticos e na promoção de conhecimento técnico sobre defesa pessoal e domiciliar armada dentro do marco legal.',
         responsibilities: [
-          'Protocolos de proteção de lideranças, colaboradores, instalações e eventos.',
-          'Mapeamento contínuo de ameaças e avaliação de riscos estratégicos.',
-          'Planos de contingência, resposta a emergências e evacuação.',
-          'Preservação da continuidade operacional e institucional em cenários críticos.',
+          'Protocolos e práticas de segurança pessoal, proteção familiar, patrimonial e de instalações.',
+          'Articulação e fortalecimento de uma comunidade ativa de operadores táticos e especialistas em proteção.',
+          'Promoção de conhecimento técnico, instrução e cultura responsável de defesa pessoal e domiciliar armada.',
+          'Mapeamento de ameaças, consciência situacional e resposta coordenada a emergências.',
+          'Cooperação com instrutores habilitados, clubes de tiro e prestadores de segurança autorizados.',
         ],
       },
       {
@@ -477,9 +494,9 @@ export const GRAPH_NODES: GraphNode[] = [
     level: 2,
     levelCode: 'NÍVEL 2',
     levelLabel: 'Desenvolvimento Institucional',
-    category: 'Unidade Financeira e de Recursos',
-    title: 'ARMINIUS CAPITAL',
-    shortTitle: 'Arminius Capital',
+    category: 'Fundo Patrimonial (OGFP)',
+    title: 'ARMINIUS FUND',
+    shortTitle: 'Arminius Fund',
     subtitleLines: ['Tesouraria e Finanças', 'Capital e Recursos'],
     departments: [
       {
@@ -487,12 +504,12 @@ export const GRAPH_NODES: GraphNode[] = [
         name: 'Tesouraria e Finanças',
         lines: ['Tesouraria e Finanças'],
         description:
-          'Gestão financeira, contabilidade, planejamento orçamentário, fluxo de caixa, reservas, controles e prestação de contas.',
+          'Gestão financeira, governança fiduciária e prestação de contas do Fundo Patrimonial (Lei nº 13.800/2019), estruturado como Organização Gestora de Fundo Patrimonial (OGFP) independente junto a uma Associação Privada operacional.',
         responsibilities: [
-          'Gestão diária de tesouraria, liquidez e fluxo de caixa institucional.',
-          'Planejamento orçamentário, consolidação contábil e auditoria interna.',
-          'Administração de reservas financeiras e controles de conformidade.',
-          'Elaboração de relatórios financeiros e prestação de contas à liderança.',
+          'Administração contábil, auditoria independente e conformidade legal sob a Lei nº 13.800/2019.',
+          'Controle de fluxo de caixa, liquidez e distribuição disciplinada dos rendimentos anuais.',
+          'Gestão segregada entre a OGFP sem fins lucrativos e a Associação Privada operacional.',
+          'Relatórios periódicos de transparência e prestação de contas à liderança e aos doadores.',
         ],
       },
       {
@@ -500,22 +517,22 @@ export const GRAPH_NODES: GraphNode[] = [
         name: 'Capital e Recursos',
         lines: ['Capital e Recursos'],
         description:
-          'Formação e alocação de capital, estruturação de investimentos, gestão de ativos estratégicos e desenvolvimento de fontes sustentáveis de financiamento.',
+          'Atua como um fundo soberano privado para a rede cidadã: reúne doações em um principal permanente gerido profissionalmente — com foco prioritário em ativos reais e ativos tangíveis (hard assets) — preservando a base de capital por décadas e financiando programas por meio dos rendimentos anuais.',
         responsibilities: [
-          'Captação, preservação e alocação disciplinada de capital de longo prazo.',
-          'Estruturação de investimentos e participações em empreendimentos alinhados.',
-          'Gestão e diversificação da carteira de ativos estratégicos.',
-          'Financiamento das operações de Guard, Lab, Technologies e Network.',
+          'Captação e consolidação de doações em um principal permanente e protegido ao longo de décadas.',
+          'Alocação profissional do patrimônio com prioridade em ativos reais e ativos tangíveis (hard assets).',
+          'Financiamento do laboratório político, da mídia independente e da rede de inovação via bolsas, repasses e programas.',
+          'Apoio sustentável às operações de Guard, Lab, Network e Editorial sem depender de participação societária direta em startups.',
         ],
       },
     ],
     summary:
-      'Desenvolve a sustentabilidade financeira da Arminius por meio da gestão de recursos, formação de capital, investimentos e desenvolvimento de ativos estratégicos.',
+      'Fundo Patrimonial (Lei nº 13.800/2019) estruturado como Organização Gestora de Fundo Patrimonial (OGFP) independente e sem fins lucrativos, em conjunto com uma Associação Privada operacional. Atua como um fundo soberano privado para a rede cidadã: reúne doações em um principal permanente com gestão profissional focada em ativos reais e ativos tangíveis (hard assets), preserva a base de capital ao longo de décadas e usa os rendimentos anuais para financiar o laboratório político, a mídia independente e a rede de inovação por meio de bolsas e programas — em vez de participação societária direta em startups.',
     mandates: [
-      'Preservação da saúde financeira e transparência contábil.',
-      'Formação de reservas e estruturação de investimentos estratégicos.',
-      'Alocação de financiamento para as unidades institucionais.',
-      'Desenvolvimento de ativos e parcerias financeiras no ecossistema externo.',
+      'Operação sob o regime de Fundo Patrimonial (Lei nº 13.800/2019), via OGFP independente junto a uma Associação Privada operacional.',
+      'Preservação do principal permanente por décadas, priorizando alocação profissional em ativos reais e ativos tangíveis (hard assets).',
+      'Destinação dos rendimentos anuais para financiar o laboratório político, a mídia independente e a rede de inovação por meio de bolsas e programas.',
+      'Sustentabilidade institucional e fiduciária sem dependência de participação societária direta em startups.',
     ],
     x: 290,
     y: 716,
@@ -599,66 +616,68 @@ export const GRAPH_NODES: GraphNode[] = [
     level: 2,
     levelCode: 'NÍVEL 2',
     levelLabel: 'Desenvolvimento Institucional',
-    category: 'Unidade de Inovação e Defesa',
-    title: 'ARMINIUS TECHNOLOGIES',
-    shortTitle: 'Arminius Technologies',
+    category: 'Guilda de Hubs Estratégicos e Táticos',
+    title: 'ARMINIUS NETWORK',
+    shortTitle: 'Arminius Network',
     subtitleLines: [
-      'Indústria e Empreendedorismo',
-      'Defesa e Soberania Militar',
-      'Conflito Informacional',
+      'Inovação Industrial',
+      'Inovação Militar',
+      'Inovação Informacional',
     ],
     departments: [
       {
         id: 'tech-1',
-        name: 'Indústria e Empreendedorismo',
-        lines: ['Indústria e', 'Empreendedorismo'],
+        name: 'Inovação Industrial',
+        lines: ['Inovação', 'Industrial'],
         description:
-          'Desenvolvimento de projetos industriais, engenharia aplicada, manufatura, prototipagem e estruturação de empreendimentos tecnológicos sustentáveis.',
+          'Hub estratégico e tático de startups, engenharia aplicada e profissionais da indústria sob a guilda Arminius Network, voltado à criação, incubação e investimento em negócios tecnológicos, manufatura avançada, soberania produtiva e reindustrialização.',
         responsibilities: [
-          'Concepção de projetos de engenharia aplicada e infraestrutura produtiva.',
-          'Prototipagem, validação técnica e desenvolvimento industrial.',
-          'Incubação e estruturação de empreendimentos tecnológicos.',
-          'Articulação de cadeias de fornecimento e desenvolvimento empresarial externo.',
+          'Incubação, estruturação e participação societária em startups industriais, deep tech e empresas early stage.',
+          'Formação de equipes e projetos profissionais em engenharia avançada, automação, robótica e inteligência artificial aplicada.',
+          'Desenvolvimento de produtos, protótipos e infraestrutura estratégica voltada à soberania tecnológica nacional.',
+          'Fomento à reindustrialização, manufatura avançada e fortalecimento de cadeias produtivas próprias.',
+          'Conexão tática entre capital, talentos técnicos, pesquisa aplicada e parcerias industriais.',
+          'Escala comercial, operação de mercado e expansão dos empreendimentos incubados na guilda.',
         ],
       },
       {
         id: 'tech-2',
-        name: 'Defesa e Soberania Militar',
-        lines: ['Defesa e Soberania', 'Militar'],
+        name: 'Inovação Militar',
+        lines: ['Inovação', 'Militar'],
         description:
-          'Desenvolvimento de capacidades autônomas de defesa e proteção por meio de investimento tecnológico, formação especializada, desenvolvimento industrial e participação no setor privado de segurança e defesa.',
+          'Hub estratégico e tático de defesa sob a guilda Arminius Network, reunindo startups de defense tech, especialistas e estruturas profissionais voltadas ao desenvolvimento tecnológico, capacitação especializada e autonomia no setor privado de segurança e defesa.',
         responsibilities: [
-          'Investimento, incubação e participação societária em startups early stage de tecnologia de defesa.',
-          'Desenvolvimento de tecnologias militares, infraestrutura e capacidades próprias de proteção.',
-          'Formação especializada em defesa, segurança, proteção e tiro, em ambientes legalmente autorizados.',
-          'Cooperação com clubes de tiro, entidades de formação e instituições do setor de defesa.',
-          'Desenvolvimento de estruturas profissionais de segurança privada e proteção especializada.',
-          'Estudo e cooperação em modelos de reserva, defesa territorial e forças auxiliares legalmente constituídas e autorizadas.',
+          'Incubação, investimento e participação societária em startups early stage de tecnologia de defesa (defense tech).',
+          'Desenvolvimento de sistemas, equipamentos, infraestrutura e capacidades táticas próprias de proteção.',
+          'Formação e capacitação profissional em defesa, segurança, proteção e tiro em ambientes legalmente autorizados.',
+          'Integração e cooperação com clubes de tiro, entidades técnicas e instituições do setor de defesa.',
+          'Estruturação de equipes e empresas profissionais de segurança privada e proteção especializada.',
+          'Estudo estratégico e cooperação em modelos de reserva, defesa territorial e forças auxiliares legalmente constituídas.',
         ],
       },
       {
         id: 'tech-3',
-        name: 'Conflito Informacional',
-        lines: ['Conflito', 'Informacional'],
+        name: 'Inovação Informacional',
+        lines: ['Inovação', 'Informacional'],
         description:
-          'Desenvolvimento de capacidades de inteligência informacional, análise estratégica e atuação no ambiente cognitivo, integrando inteligência artificial, tecnologias digitais e compreensão dos processos de influência, percepção e formação de opinião.',
+          'Hub estratégico e tático de inteligência informacional e startups cognitivas sob a guilda Arminius Network, reunindo profissionais de IA, dados, OSINT e comunicação estratégica para atuação e defesa no ambiente digital e de percepção.',
         responsibilities: [
-          'Inteligência de fontes abertas (OSINT), monitoramento de ambientes informacionais e análise de atores e redes.',
-          'Desenvolvimento de IA, sistemas de inteligência, análise de dados e tecnologias cognitivas.',
-          'Pesquisa sobre guerra de quinta geração, operações de influência, disputa narrativa e competição informacional.',
-          'Desenvolvimento de capacidades de comunicação estratégica, defesa cognitiva e identificação de campanhas de manipulação.',
-          'Proteção da integridade informacional e da infraestrutura digital.',
-          'Desenvolvimento de plataformas próprias de inteligência, análise e apoio à decisão.',
+          'Incubação e investimento em startups de IA, ciência de dados, cibersegurança e tecnologias cognitivas.',
+          'Operação de equipes especializadas em inteligência de fontes abertas (OSINT), monitoramento digital e mapeamento de redes.',
+          'Desenvolvimento de plataformas próprias de inteligência, apoio à decisão e análise de cenários estratégicos.',
+          'Pesquisa aplicada em guerra de quinta geração, disputa narrativa, operações de influência e competição informacional.',
+          'Execução tática de comunicação estratégica, defesa cognitiva e detecção de campanhas de manipulação.',
+          'Proteção contínua da integridade informacional e da infraestrutura digital das iniciativas da guilda.',
         ],
       },
     ],
     summary:
-      'Responsável pelo desenvolvimento tecnológico, industrial, de engenharia e de capacidades legítimas de defesa da Arminius.',
+      'Guilda tecnológica e operacional da Arminius que integra três hubs estratégicos e táticos — industrial, militar e informacional — dedicados a incubar startups, articular profissionais especializados e construir capacidades soberanas.',
     mandates: [
-      'Engenharia aplicada, projetos industriais e empreendedorismo tecnológico.',
-      'Pesquisa estratégica em defesa e infraestrutura crítica no marco legal.',
-      'Desenvolvimento de software, sistemas inteligentes e infraestrutura digital.',
-      'Suporte tecnológico contínuo a Guard, Lab e Network.',
+      'Coordenação dos hubs estratégicos e táticos de Inovação Industrial, Militar e Informacional.',
+      'Criação, incubação e participação societária em startups e estruturas profissionais de alto impacto.',
+      'Integração de talentos técnicos, pesquisa aplicada e capacidades soberanas dentro do marco legal.',
+      'Suporte tecnológico e operacional contínuo às unidades Guard, Lab e Editorial.',
     ],
     x: 1730,
     y: 716,
@@ -672,28 +691,14 @@ export const GRAPH_NODES: GraphNode[] = [
     level: 3,
     levelCode: 'NÍVEL 3',
     levelLabel: 'Comunidade e Interface Pública',
-    category: 'Unidade de Comunidade e Cultura',
-    title: 'ARMINIUS NETWORK',
-    shortTitle: 'Arminius Network',
+    category: 'Unidade Editorial e Cultural',
+    title: 'ARMINIUS EDITORIAL',
+    shortTitle: 'Arminius Editorial',
     subtitleLines: [
-      'Filiação e Formação',
       'Cultura e Ação Social',
       'Comunicação e Publicações',
     ],
     departments: [
-      {
-        id: 'net-1',
-        name: 'Filiação e Formação',
-        lines: ['Filiação e Formação'],
-        description:
-          'Integração, acolhimento e desenvolvimento contínuo de membros por meio de programas formativos, grupos de estudo e trilhas de capacitação institucional.',
-        responsibilities: [
-          'Gestão de processos de ingresso, integração e acompanhamento de membros.',
-          'Estruturação de cursos, seminários e programas de formação contínua.',
-          'Organização de grupos de estudo e capacitação de lideranças.',
-          'Fortalecimento da coesão e dos padrões éticos da comunidade.',
-        ],
-      },
       {
         id: 'net-2',
         name: 'Cultura e Ação Social',
@@ -722,9 +727,8 @@ export const GRAPH_NODES: GraphNode[] = [
       },
     ],
     summary:
-      'Responsável pelo desenvolvimento da comunidade institucional, formação de membros, iniciativas culturais e comunicação pública.',
+      'Responsável pela atuação cultural, iniciativas cívicas e sociais, produção editorial, publicações e comunicação pública da Arminius.',
     mandates: [
-      'Integração e formação contínua dos membros da comunidade.',
       'Promoção de iniciativas culturais, cívicas e de ação social.',
       'Edição de publicações e coordenação da comunicação pública.',
       'Articulação de parcerias comunitárias e culturais externas.',
@@ -745,7 +749,7 @@ export const GRAPH_NODES: GraphNode[] = [
     title: 'ECOSSISTEMA EXTERNO',
     shortTitle: 'Ecossistema Externo',
     subtitleLines: [
-      'Políticos Associados  •  Empresas  •  Subsidiárias  •  Sociedade Civil  •  Instituições Afiliadas',
+      'Políticos Associados  •  Instituições Afiliadas  •  Sociedade Civil  •  Comunicadores Associados  •  Empresas Parceiras',
     ],
     departments: [
       {
@@ -762,45 +766,6 @@ export const GRAPH_NODES: GraphNode[] = [
         ],
       },
       {
-        id: 'ext-2',
-        name: 'Empresas',
-        lines: ['Empresas'],
-        description:
-          'Sociedades comerciais e negócios independentes conectados à Arminius por investimento, participação societária ou cooperação empresarial.',
-        responsibilities: [
-          'Execução de atividades econômicas e prestação de serviços no mercado.',
-          'Geração de valor sustentável e autonomia financeira operacional.',
-          'Desenvolvimento conjunto de projetos industriais e tecnológicos.',
-          'Relação contratual e societária transparente com a Arminius Capital.',
-        ],
-      },
-      {
-        id: 'ext-3',
-        name: 'Subsidiárias',
-        lines: ['Subsidiárias'],
-        description:
-          'Entidades jurídicas controladas ou participadas constituídas para operar projetos, ativos ou verticais específicas de forma estruturada.',
-        responsibilities: [
-          'Operação segregada de ativos, propriedades ou iniciativas estratégicas.',
-          'Gestão de risco jurídico e contábil por vertical de atuação.',
-          'Implementação de diretrizes aprovadas na governança societária.',
-          'Prestação periódica de resultados e conformidade regulatória.',
-        ],
-      },
-      {
-        id: 'ext-4',
-        name: 'Sociedade Civil',
-        lines: ['Sociedade Civil'],
-        description:
-          'Organizações cívicas, associações comunitárias, grupos independentes e iniciativas cidadãs conectadas à Arminius por cooperação e interesses comuns.',
-        responsibilities: [
-          'Articulação de iniciativas cívicas, culturais e comunitárias autônomas.',
-          'Mobilização social e defesa da autonomia da sociedade civil.',
-          'Intercâmbio de conhecimento, experiências e projetos de impacto local.',
-          'Cooperação com programas da Arminius Network e do Arminius Lab.',
-        ],
-      },
-      {
         id: 'ext-5',
         name: 'Instituições Afiliadas',
         lines: ['Instituições Afiliadas'],
@@ -813,11 +778,50 @@ export const GRAPH_NODES: GraphNode[] = [
           'Diálogo permanente com as unidades internas correspondentes.',
         ],
       },
+      {
+        id: 'ext-4',
+        name: 'Sociedade Civil',
+        lines: ['Sociedade Civil'],
+        description:
+          'Organizações cívicas, associações comunitárias, grupos independentes e iniciativas cidadãs conectadas à Arminius por cooperação e interesses comuns.',
+        responsibilities: [
+          'Articulação de iniciativas cívicas, culturais e comunitárias autônomas.',
+          'Mobilização social e defesa da autonomia da sociedade civil.',
+          'Intercâmbio de conhecimento, experiências e projetos de impacto local.',
+          'Cooperação com programas da Arminius Editorial e do Arminius Lab.',
+        ],
+      },
+      {
+        id: 'ext-3',
+        name: 'Comunicadores Associados',
+        lines: ['Comunicadores Associados'],
+        description:
+          'Jornalistas, analistas, criadores de conteúdo, produtores e veículos independentes que mantêm afinidade programática, colaboração editorial ou diálogo institucional com a Arminius.',
+        responsibilities: [
+          'Produção e difusão independente de análises, reportagens e conteúdo cultural ou informativo.',
+          'Colaboração editorial, entrevistas e participação em eventos e debates públicos.',
+          'Amplificação qualificada de pesquisas, publicações e iniciativas do ecossistema.',
+          'Atuação autônoma sem vínculo de subordinação hierárquica às unidades internas.',
+        ],
+      },
+      {
+        id: 'ext-2',
+        name: 'Empresas Parceiras',
+        lines: ['Empresas Parceiras'],
+        description:
+          'Sociedades comerciais e negócios independentes conectados à Arminius por investimento, parceria comercial ou cooperação empresarial.',
+        responsibilities: [
+          'Execução de atividades econômicas e prestação de serviços no mercado.',
+          'Geração de valor sustentável e autonomia financeira operacional.',
+          'Desenvolvimento conjunto de projetos industriais e tecnológicos.',
+          'Relação contratual, institucional e de cooperação transparente com o Arminius Fund.',
+        ],
+      },
     ],
     summary:
       'Estruturas jurídicas, comerciais e institucionais externas conectadas à Arminius por propriedade, investimento, cooperação ou parceria. Não constitui uma unidade interna subordinada a qualquer wing, representando a extensão institucional e empresarial da Arminius.',
     mandates: [
-      'Articulação autônoma de políticos associados, empresas e subsidiárias.',
+      'Articulação autônoma de políticos associados, empresas parceiras e comunicadores associados.',
       'Cooperação com organizações e iniciativas da sociedade civil.',
       'Cooperação programática com instituições afiliadas independentes.',
       'Extensão da presença institucional sem vínculo de subordinação interna.',
@@ -847,6 +851,22 @@ export const GRAPH_EDGES: GraphEdge[] = [
     cornerRadius: 0,
     description:
       'Fundamentos filosóficos e civilizacionais que orientam a jurisprudência e a análise política do Arminius Lab.',
+  },
+  {
+    id: 'CAP-SOC',
+    from: 'CAP',
+    to: 'SOC',
+    kind: 'inter',
+    label: 'Financiamento',
+    labelLines: ['Financiamento'],
+    labelPos: { x: 460, y: 580 },
+    points: [
+      { x: 460, y: 716 },
+      { x: 460, y: 506 },
+    ],
+    cornerRadius: 0,
+    description:
+      'Alocação de recursos e financiamento contínuo das atividades doutrinárias, civilizacionais e formativas da Arminius Society.',
   },
   {
     id: 'CAP-GUARD',
@@ -923,8 +943,8 @@ export const GRAPH_EDGES: GraphEdge[] = [
     from: 'CAP',
     to: 'TECH',
     kind: 'inter',
-    label: 'Financiamento',
-    labelLines: ['Financiamento'],
+    label: 'Suporte financeiro',
+    labelLines: ['Suporte financeiro'],
     labelPos: { x: 1330, y: 1024 },
     points: [
       { x: 670, y: 928 },
@@ -934,7 +954,7 @@ export const GRAPH_EDGES: GraphEdge[] = [
     ],
     cornerRadius: 10,
     description:
-      'Alocação de capital e financiamento de tesouraria para iniciativas industriais e de tecnologia soberana.',
+      'Alocação de suporte financeiro e bolsas para os hubs estratégicos e táticos da Arminius Network.',
   },
   {
     id: 'CAP-NET',
@@ -950,7 +970,7 @@ export const GRAPH_EDGES: GraphEdge[] = [
     ],
     cornerRadius: 0,
     description:
-      'Financiamento das operações comunitárias, formação, cultura e publicações da Arminius Network.',
+      'Financiamento das operações culturais, sociais, editoriais e de publicação da Arminius Editorial.',
   },
   {
     id: 'TECH-NET',
@@ -966,7 +986,7 @@ export const GRAPH_EDGES: GraphEdge[] = [
     ],
     cornerRadius: 0,
     description:
-      'Infraestrutura digital, plataformas de comunicação e suporte técnico fornecidos à Arminius Network.',
+      'Infraestrutura digital, plataformas de comunicação e suporte técnico fornecidos à Arminius Editorial.',
   },
 
   {
@@ -974,8 +994,8 @@ export const GRAPH_EDGES: GraphEdge[] = [
     from: 'SOC',
     to: 'NET',
     kind: 'inter',
-    label: 'Organização hierárquica e direcionamento criativo',
-    labelLines: ['Organização hierárquica', 'e direcionamento criativo'],
+    label: 'Direcionamento intelectual e cultural',
+    labelLines: ['Direcionamento intelectual', 'e cultural'],
     labelPos: { x: 520, y: 1282 },
     points: [
       { x: 290, y: 424 },
@@ -985,7 +1005,7 @@ export const GRAPH_EDGES: GraphEdge[] = [
     ],
     cornerRadius: 12,
     description:
-      'Organização hierárquica e direcionamento criativo da Arminius Society para as iniciativas culturais, formativas e editoriais da Arminius Network.',
+      'Direcionamento intelectual e cultural da Arminius Society para as iniciativas culturais, editoriais e de comunicação pública da Arminius Editorial.',
   },
   // Interfaces com o Ecossistema Externo (Tracejado cinza)
   {
@@ -1004,7 +1024,7 @@ export const GRAPH_EDGES: GraphEdge[] = [
     ],
     cornerRadius: 12,
     description:
-      'Alocação estratégica de capital em empresas operacionais, subsidiárias e participações.',
+      'Alocação estratégica do principal em ativos reais e ativos tangíveis (hard assets), além de bolsas, repasses e parcerias financiados pelos rendimentos anuais do fundo.',
   },
   {
     id: 'NET-EXT',
